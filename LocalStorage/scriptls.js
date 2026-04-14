@@ -41,17 +41,22 @@ function tampilkanBarang() {
     
     container.innerHTML = '';
 
+    if (daftarBarang.length === 0) {
+        container.innerHTML = '<p class="text-center">Belum ada data barang</p>';
+        return;
+    }
+
     daftarBarang.forEach(barang => {
         const card = `
             <div class="col-lg-3 col-md-6 col-sm-12 mb-4">
-                <div class="card h-100">
+                <div class="card h-100 shadow-sm">
                     <div class="card-body">
                         <h5 class="card-title">${barang.nama}</h5>
                         <p class="card-text"><strong>Jumlah:</strong> ${barang.jumlah}</p>
                         <p class="card-text"><strong>Keterangan:</strong> ${barang.keterangan}</p>
                     </div>
-                    <div class="card-footer">
-                        <button class="btn btn-danger btn-sm" onclick="hapusBarang(${barang.id})">Hapus</button>
+                    <div class="card-footer bg-white">
+                        <button class="btn btn-danger btn-sm w-100" onclick="hapusBarang(${barang.id})">Hapus</button>
                     </div>
                 </div>
             </div>
@@ -70,4 +75,4 @@ function hapusBarang(id) {
 }
 
 // Tampilkan barang saat halaman dimuat
-document.addEventListener('DOMContentLoaded', tampilkanBarang);
+window.addEventListener('load', tampilkanBarang);
