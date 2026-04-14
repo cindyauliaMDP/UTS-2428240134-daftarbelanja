@@ -2,36 +2,32 @@ function simpanBarang() {
     const namaBarang = document.getElementById('namaBarang').value;
     const jumlah = document.getElementById('jumlah').value;
     const keterangan = document.getElementById('keterangan').value;
+    const imageUrl = document.getElementById('imageUrl').value;
 
-    // Validasi input
-    if (!namaBarang || !jumlah || !keterangan) {
+    if (!namaBarang || !jumlah || !keterangan || !imageUrl) {
         alert('Semua field harus diisi!');
         return;
     }
 
-    // Buat object barang
     const barang = {
         id: Date.now(),
         nama: namaBarang,
         jumlah: jumlah,
-        keterangan: keterangan
+        keterangan: keterangan,
+        imageUrl: imageUrl
     };
 
-    // Ambil data dari local storage
     let daftarBarang = JSON.parse(localStorage.getItem('daftarBarang')) || [];
     
-    // Tambah barang baru
     daftarBarang.push(barang);
     
-    // Simpan ke local storage
     localStorage.setItem('daftarBarang', JSON.stringify(daftarBarang));
 
-    // Kosongkan form
     document.getElementById('namaBarang').value = '';
     document.getElementById('jumlah').value = '';
     document.getElementById('keterangan').value = '';
 
-    // Tampilkan data
+
     tampilkanBarang();
 }
 
